@@ -1,0 +1,51 @@
+"""统一业务错误：HTTP 状态码 + 稳定错误码 + 可选 details。"""
+
+from typing import Any
+
+
+class ApiError(Exception):
+    """可预期的业务错误，由全局异常处理器转换为统一响应。"""
+
+    def __init__(
+        self,
+        status_code: int,
+        code: str,
+        message: str,
+        details: dict[str, Any] | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.code = code
+        self.message = message
+        self.details = details
+
+
+# 首批稳定错误码（见 docs/stage3-data-api-design.md 6.2）
+BAD_REQUEST = "BAD_REQUEST"
+ORIGIN_NOT_ALLOWED = "ORIGIN_NOT_ALLOWED"
+SESSION_INVALID = "SESSION_INVALID"
+TODO_NOT_FOUND = "TODO_NOT_FOUND"
+TODO_HAS_GROWTH_CARD = "TODO_HAS_GROWTH_CARD"
+GROWTH_CARD_NOT_FOUND = "GROWTH_CARD_NOT_FOUND"
+DECISION_NOT_FOUND = "DECISION_NOT_FOUND"
+IDEMPOTENCY_CONFLICT = "IDEMPOTENCY_CONFLICT"
+INVALID_STATE_TRANSITION = "INVALID_STATE_TRANSITION"
+VERSION_CONFLICT = "VERSION_CONFLICT"
+VALIDATION_ERROR = "VALIDATION_ERROR"
+SOURCE_NOT_SUPPORTED = "SOURCE_NOT_SUPPORTED"
+MODE_NOT_SUPPORTED = "MODE_NOT_SUPPORTED"
+VERSION_PRECONDITION_REQUIRED = "VERSION_PRECONDITION_REQUIRED"
+INTERNAL_ERROR = "INTERNAL_ERROR"
+SERVICE_UNAVAILABLE = "SERVICE_UNAVAILABLE"
+
+# 账号体系（阶段 5）
+AUTH_REQUIRED = "AUTH_REQUIRED"
+INVALID_CREDENTIALS = "INVALID_CREDENTIALS"
+USERNAME_TAKEN = "USERNAME_TAKEN"
+EMAIL_TAKEN = "EMAIL_TAKEN"
+
+# AI 接入（阶段 4）
+AI_DISABLED = "AI_DISABLED"
+AI_TIMEOUT = "AI_TIMEOUT"
+AI_UPSTREAM_ERROR = "AI_UPSTREAM_ERROR"
+AI_INVALID_RESPONSE = "AI_INVALID_RESPONSE"

@@ -1,0 +1,86 @@
+:root {
+  /* ===== 色彩：基础 ===== */
+  --color-bg: #f7f1e6;
+  --color-surface: #fffcf5;
+  --color-primary: #3b2418;
+  --color-primary-soft: #5a3b2a;
+  --color-accent: #b5793f;
+  --color-terracotta: #be5f41;
+  --color-apricot: #ead9bf;
+  --color-leaf: #76855f;
+  --color-text: #3a3129;
+  --color-text-muted: #7c6b5c;
+  --color-border: #e5d8c3;
+  --color-nav-text: #f7f1e6;
+
+  /* ===== 色彩：可访问性专用（仅用于文字与控件边界） ===== */
+  /* 原 accent/terracotta 对浅底不足 4.5:1，作为图形色保留；文字改用以下加深色 */
+  --color-accent-text: #8a5a28; /* 对 surface 5.73:1、page 5.23:1 */
+  --color-terracotta-text: #a4452a; /* 对 surface 5.92:1、page 5.39:1 */
+  --color-border-strong: #9c8e78; /* 输入控件边界，对 surface 3.13:1 */
+
+  /* ===== 色彩：状态 ===== */
+  /* 五种状态色对卡片底 #fffcf5 对比度均 ≥ 3.5:1，两两感知色差 ΔE ≥ 16 */
+  --color-status-todo: #937b5f;
+  --color-status-doing: #b5793f;
+  --color-status-done: #76855f;
+  --color-status-paused: #987619;
+  --color-status-dropped: #83807a;
+
+  /* ===== 字体 ===== */
+  --font-serif-cn: 'Noto Serif SC', 'Songti SC', 'STSong', SimSun, serif;
+  --font-serif-en: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+
+  /* ===== 字号与行高 ===== */
+  --text-display: 40px;
+  --text-heading: 28px;
+  --text-card-title: 22px;
+  --text-body: 17px;
+  --text-ui: 15px;
+  --text-caption: 13px;
+
+  --leading-display: 1.25;
+  --leading-heading: 1.35;
+  --leading-card-title: 1.4;
+  --leading-body: 1.75;
+  --leading-ui: 1.6;
+  --leading-caption: 1.5;
+
+  /* ===== 间距（基础 4px） ===== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* ===== 圆角 ===== */
+  --radius-sm: 8px;
+  --radius-input: 12px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  /* ===== 阴影 ===== */
+  --shadow-sm: 0 1px 2px rgba(59, 36, 24, 0.06);
+  --shadow-card: 0 8px 24px rgba(59, 36, 24, 0.07);
+  --shadow-dialog: 0 16px 40px rgba(59, 36, 24, 0.16);
+  --shadow-button: 0 1px 2px rgba(59, 36, 24, 0.08);
+
+  /* ===== 布局 ===== */
+  --layout-max: 1200px;
+  --layout-gutter: 24px;
+  --layout-prose: 720px;
+  --header-height: 72px;
+
+  /* ===== 交互 ===== */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 2px;
+
+  color-scheme: light;
+}

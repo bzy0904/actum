@@ -1,0 +1,16 @@
+<!-- 拾念 Logo 反白版：用于深咖 #3B2418 导航等深色底；弧线用米白 #F7F1E6，圆点保持焦糖 #B5793F，透明背景 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-hidden="true">
+  <path
+    d="M6.6 17.6C6.8 10.4 10.8 5.6 16.4 5.4c5.2-.2 9.2 3 10.2 7.8"
+    stroke="#F7F1E6"
+    stroke-width="3.3"
+    stroke-linecap="round"
+  />
+  <path
+    d="M4.6 21.2c1.4 4.6 6.6 7.2 11.8 5.4 3-1 5.2-3 6.2-5.6"
+    stroke="#F7F1E6"
+    stroke-width="2.7"
+    stroke-linecap="round"
+  />
+  <circle cx="19.4" cy="15.8" r="3.2" fill="#B5793F" />
+</svg>

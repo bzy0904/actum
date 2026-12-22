@@ -1,0 +1,106 @@
+# ---------- 密钥与环境变量 ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Python / 后端 ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------- Node / 前端 ----------
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ---------- 编辑器与系统 ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 日志与临时产物 ----------
+*.log
+logs/
+.screenshots/
+
+# ---------- 数据库备份（不忽略普通 .sql 结构脚本） ----------
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+*.sql.zip
+*.dump
+*.dump.gz
+backup/
+backups/
+db-backups/
+database-backups/
+backup.sql
+backup_*.sql
+backup-*.sql
+*_backup.sql
+*-backup.sql
+dump.sql
+dump_*.sql
+dump-*.sql
+*_dump.sql
+*-dump.sql
+
+# ---------- 私钥与敏感证书包 ----------
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+private-keys/
+private_keys/
+.ssh/
+
+# ---------- 用户数据与临时导出 ----------
+users.csv
+users_*.csv
+users-*.csv
+user-data/
+user_data/
+user-exports/
+user_exports/
+data-exports/
+data_exports/
+tmp-exports/
+tmp_exports/
+
+# ---------- 内部规划与 Office 原稿（公开仓库排除） ----------
+.trae/documents/
+*.doc
+*.docx
+*.docm
+*.dot
+*.dotx
+*.dotm
+*.xls
+*.xlsx
+*.xlsm
+*.ppt
+*.pptx
+*.pptm
+~$*
+
+# ---------- 临时文件 ----------
+*.tmp
+*.temp
+*.swp
+*.swo
+*~

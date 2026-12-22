@@ -1,0 +1,16 @@
+<!-- 拾念主 Logo（流念）：深咖 #3B2418 + 焦糖 #B5793F，透明背景。32×32 方形画布，四周约 4px 安全边距，可用于导航、浅色底与 App 图标 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-hidden="true">
+  <path
+    d="M6.6 17.6C6.8 10.4 10.8 5.6 16.4 5.4c5.2-.2 9.2 3 10.2 7.8"
+    stroke="#3B2418"
+    stroke-width="3.3"
+    stroke-linecap="round"
+  />
+  <path
+    d="M4.6 21.2c1.4 4.6 6.6 7.2 11.8 5.4 3-1 5.2-3 6.2-5.6"
+    stroke="#3B2418"
+    stroke-width="2.7"
+    stroke-linecap="round"
+  />
+  <circle cx="19.4" cy="15.8" r="3.2" fill="#B5793F" />
+</svg>
