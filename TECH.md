@@ -5,7 +5,7 @@
 -   后端：Python 3.11 + FastAPI + SQLAlchemy + Alembic
 -   数据库：MySQL 8.0.27（本地开发）
 -   开发工具：Trae（AI 辅助开发）+ VS Code；不额外安装 VS Code AI 扩展
--   状态：阶段 0 技术决策已确认；环境安装与后续实现按 TASKS.md 推进
+-   状态：阶段 0 技术决策已确认；环境安装与后续实现按 README.md 的本地开发流程推进
 
 ## 1. 架构目标
 
@@ -83,7 +83,6 @@ shinian/
 ├── PRD.md
 ├── TECH.md
 ├── RULES.md
-├── TASKS.md
 ├── .gitignore
 ├── .env.example
 ├── frontend/
@@ -195,7 +194,7 @@ shinian/
 - 编辑表单独立于列表数据，取消不请求；保存时发送打开表单时记录的强 ETag `If-Match`，成功采用返回的字段和版本，失败保留表单及原列表。409/404 提示取消后刷新，不自动重试覆盖其他操作。
 - 页面编辑状态与 store 均保留身份代次校验；账号变化及页面卸载使旧编辑响应失效。保存时禁用重复提交及竞争的状态/删除/完成操作。
 - CORS 仅允许 GET / POST / PATCH / DELETE / OPTIONS；继续使用精确 Origin 白名单和既有请求头白名单、凭据设置，不允许任意来源或任意方法。
-- 现有 Node test + Vite/Vue 可执行真实页面处理函数与 SSR 展示测试；不新增浏览器测试依赖。此类测试不代表浏览器点击、焦点、布局或真实 MySQL 持久化验收，详见 TASKS.md 6.2。
+- 现有 Node test + Vite/Vue 可执行真实页面处理函数与 SSR 展示测试；不新增浏览器测试依赖。此类测试不代表浏览器点击、焦点、布局或真实 MySQL 持久化验收。
 
 ## 7. AI 服务设计
 
@@ -255,7 +254,7 @@ Prompt。
 -   请求参数：Quick 增加 `response_format={"type":"json_object"}` 与 `max_tokens=800`（局部常量 `_QUICK_MAX_TOKENS`）；Deep 仅 `intent=summary` 增加 `response_format`，opening/reply 保持自然语言；三处都显式传 `timeout=30`，避免被客户端级 120 秒默认值覆盖。
 -   总开关：`_get_deepseek_client()` 不读取 `AI_ENABLED`，因此三个调用函数内部各自显式保留 `AI_ENABLED=false → 503 AI_DISABLED` 判断。
 -   保留项：`_get_client()` 与 `AI_MODEL` 未删除，作为 KOpenAI 备用配置保留，当前已无调用方；`AI_*` 环境变量仍可留存。
--   真实验收：Quick 正常与澄清两类、Deep opening/reply/summary 三类均已在 DeepSeek 官方跑通，记录见 `TASKS.md` 4.6。
+-   真实验收：Quick 正常与澄清两类、Deep opening/reply/summary 三类均已在 DeepSeek 官方跑通。
 
 ### Deep 总结空响应诊断（2026-12-20）
 
