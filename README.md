@@ -1,10 +1,12 @@
 # 拾念 Actum
 
+**线上体验：<https://actum-production.up.railway.app>**
+
 一个帮助用户处理犹豫、审视冲动、厘清选择，并把明确决定转化为行动的 AI 个人决策与行动陪伴项目。
 
 设计目标是「温柔但清醒、保留用户自主权」：AI 提供思考方向，最终决定由用户作出；只有用户明确操作，才创建行动、保存决定或沉淀成长记录。
 
-> 当前为本地开发与验收版本，已实现真实 AI 调用、账号和数据库持久化；尚未完成公网部署及生产安全验收。本文依据当前工作目录中的代码整理，发布时必须包含配套源码、测试和全部迁移。
+> 已完成 Railway 公网部署（地址见上）。线上为单服务架构：FastAPI 同源提供 `/api/v1` 与 Vue 构建产物，MySQL 独立托管，AI 调用 DeepSeek。公网可访问不代表已通过生产安全审计，安全、备份恢复与性能验收仍需单独进行。本文依据当前仓库代码整理。
 
 ## 主要功能
 
@@ -24,9 +26,10 @@
 
 - 前端：Vue 3、TypeScript、Vite、Vue Router，原生 CSS 与项目组件。
 - 后端：Python、FastAPI、Pydantic、SQLAlchemy、PyMySQL。
-- 数据库与迁移：MySQL 8.0、Alembic。
+- 数据库与迁移：MySQL、Alembic（本地开发基线为 8.0.27，线上使用 Railway 托管实例，版本以平台控制台为准）。
 - AI：后端通过 OpenAI Python SDK 的 `AsyncOpenAI` 调用 DeepSeek 的 Chat Completions 兼容接口；流式功能使用 SSE。
 - 测试：后端 `unittest`，前端 Node.js 内置测试运行器；类型检查使用 `vue-tsc` 和 `tsc`。
+- 部署：Railway 单服务 + 独立 MySQL；Docker 多阶段构建先产出前端静态文件，再由 FastAPI 同源托管，公网 HTTPS 由平台提供。
 
 依赖版本以 `backend/requirements.txt` 和 `frontend/package-lock.json` 为准。
 
@@ -38,6 +41,8 @@
 ├── .env.example                 # 后端配置模板，不含真实凭据
 ├── PRD.md / TECH.md             # 产品与技术文档
 ├── RULES.md                     # 协作与提交规则
+├── Dockerfile                   # 部署镜像：构建前端后由后端同源托管
+├── .dockerignore
 ├── backend/
 │   ├── app/
 │   │   ├── main.py              # FastAPI 入口
@@ -150,6 +155,16 @@ npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
 
 端口被占用时先确认占用进程，不要直接结束未知服务。不要混用不同域名访问同一开发会话；如需修改端口或 Origin，应同步核对 Vite 代理及后端 CORS 配置。
 
+## 公网部署（Railway）
+
+线上由一个应用服务与一个 MySQL 服务组成，不额外拆分前端服务：
+
+- 构建：根目录 `Dockerfile` 多阶段构建，先在 Node 阶段执行 `npm ci && npm run build` 生成 `frontend/dist`，再复制进 Python 运行时镜像。
+- 启动：容器内先执行 `alembic upgrade head`，再以 `uvicorn app.main:app --host 0.0.0.0 --port $PORT` 启动；首次部署会自动补齐迁移，重复启动不会重复迁移。
+- 同源托管：`/api/v1/*` 由 FastAPI 路由响应，其余路径回退到 `index.html` 以支持 Vue Router 的 History 模式刷新；前端与 API 同源，不需要额外的跨域代理，但 `CORS_ALLOWED_ORIGINS` 仍须包含线上站点的准确 Origin，后端会据此校验修改类请求的来源。
+- 配置：数据库连接由平台变量映射到 `DB_*`；`APP_ENV=production` 时会话 Cookie 带 `Secure`；`CORS_ALLOWED_ORIGINS` 必须填写线上的精确 Origin（含协议、不带尾斜杠），否则注册、登录等修改类请求会被来源校验拒绝。
+- 平台自有能力（HTTPS 证书、域名、休眠策略、日志查看）以 Railway 控制台为准；日志轮转、监控告警与备份策略不随部署自动具备。
+
 ## 环境变量与 AI 配置
 
 后端从项目根目录 `.env` 加载配置，已存在的进程环境变量优先；前端无需持有 AI 密钥。完整的当前有效配置项及用途见 `.env.example`。
@@ -228,14 +243,14 @@ npm.cmd run build
 
 ## 当前限制与部署注意事项
 
-- 尚未提供公网部署完成的版本或生产安全保证。发布 GitHub 与部署公网是两个独立步骤。
+- 已完成 Railway 公网部署，但不提供生产安全保证：公网可访问不等于已经通过安全审计、备份恢复或性能验收。
 - 当前没有密码找回、邮箱验证、账号注销/完整个人数据导出、自动提醒或社交分享功能；Quick 确认不创建待办，也没有通用手动创建行动页面。
 - Deep 对话草稿存于本机浏览器，不是云端完整聊天记录；按账号命名空间隔离不等于共享电脑上的隐私清除。仅用户主动保存的总结快照进入数据库。
 - 保存决定的 `result_source` 当前仍由 `backend/app/services/decision.py` 写入历史常量 `mock`；这不是 AI 调用回退，实际 AI 走 DeepSeek。该元数据一致性问题尚待单独修复。
 - 业务记录有到期过滤，但自动物理清理、备份保留、完整删除策略及恢复演练尚未形成生产闭环。不要把设计文档里的计划当作已运行的定时任务。
 - 尚未实现完整的登录/注册/AI 服务端限流、费用配额与并发硬上限。上游间歇性连接失败和空响应可能继续发生，错误提示修复不等于上游稳定性问题消失。
-- 生产环境必须配置 HTTPS、`APP_ENV=production`、安全 Cookie、正式数据库账号和准确的 CORS 白名单；模板中安全 Cookie 注释项不覆盖生产默认值。账号 Cookie 当前为 `SameSite=Lax`，跨站部署需单独验证，不能仅调整 CORS 就认为可用。
-- 生产需另行配置静态资源服务、SPA 路由回退、`/api` 反向代理、SSE 缓冲/超时/断连处理、进程托管、日志轮转、监控和告警；不要直接把 Vite 开发服务器暴露到公网。
+- 生产环境需保证 HTTPS、`APP_ENV=production`、安全 Cookie、正式数据库账号与准确的 CORS 白名单；线上 HTTPS 由平台提供，域名变更后必须同步更新 `CORS_ALLOWED_ORIGINS`。账号 Cookie 当前为 `SameSite=Lax`，跨站部署需单独验证，不能仅调整 CORS 就认为可用。
+- 静态资源服务、SPA 路由回退与进程托管已由容器内的 FastAPI 承担；日志轮转、监控和告警尚未配置，SSE 在公网反向代理下的缓冲与断连表现需以实际环境验证为准。不要直接把 Vite 开发服务器暴露到公网。
 - 全局异常日志仍有潜在 SQL 参数泄露风险，需上线前收敛和验证脱敏；健康检查不覆盖依赖就绪状态。生产数据库应使用最小权限运行账号，与迁移权限分离。
 - `.env`、密钥、数据库备份、用户导出、日志和私钥不得提交；`.gitignore` 不会保护已经被跟踪的敏感文件。发布前应复核未提交代码、迁移完整性、文档隐私及授权范围。
 
