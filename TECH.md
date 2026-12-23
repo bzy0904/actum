@@ -1,4 +1,4 @@
-# 拾念（Shinian）技术架构与工程初始化说明
+# 拾念（Actum）技术架构与工程初始化说明
 
 -   版本：V1.0（技术基线，2026-11-18 经产品负责人确认）
 -   前端：Vue 3 + TypeScript + Vite + Vue Router

@@ -1,0 +1,17 @@
+# 构建上下文裁剪：不把本地依赖、构建产物、虚拟环境与仓库元数据送进镜像
+.git/
+.gitignore
+.trae/
+.vscode/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+backend/.venv/
+**/__pycache__/
+**/*.py[cod]
+.env
+.env.*
+!.env.example
+.screenshots/
+docs/
+*.log

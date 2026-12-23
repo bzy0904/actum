@@ -1,9 +1,12 @@
 import logging
+import os
+from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.ai import router as ai_router
@@ -13,7 +16,7 @@ from app.api.growth_cards import router as growth_cards_router
 from app.api.health import router as health_router
 from app.api.progress import router as progress_router
 from app.api.todos import router as todos_router
-from app.core.config import APP_NAME, CORS_ALLOWED_ORIGINS
+from app.core.config import APP_NAME, CORS_ALLOWED_ORIGINS, ROOT_DIR
 from app.core.errors import (
     BAD_REQUEST,
     INTERNAL_ERROR,
@@ -45,6 +48,27 @@ app.include_router(progress_router)
 app.include_router(decisions_router)
 app.include_router(growth_cards_router)
 app.include_router(ai_router)
+
+# 生产环境由同一进程托管前端构建产物：前后端同源，避免跨域与 Cookie 配置问题。
+# 构建产物不存在时（本地只跑后端）自动跳过，不影响开发流程。
+STATIC_DIR = Path(os.getenv("STATIC_DIR", str(ROOT_DIR / "frontend" / "dist")))
+_ASSETS_DIR = STATIC_DIR / "assets"
+
+if _ASSETS_DIR.is_dir():
+    app.mount("/assets", StaticFiles(directory=_ASSETS_DIR), name="assets")
+
+if (STATIC_DIR / "index.html").is_file():
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa(full_path: str) -> FileResponse:
+        """History 模式路由回退；/api 前缀仍按接口 404 返回，不返回页面。"""
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not Found")
+        if full_path:
+            target = (STATIC_DIR / full_path).resolve()
+            if target.is_file() and STATIC_DIR.resolve() in target.parents:
+                return FileResponse(target)
+        return FileResponse(STATIC_DIR / "index.html")
 
 
 def _error_response(
